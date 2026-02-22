@@ -1,0 +1,38 @@
+name: trackly-backend
+# do not add version it will cause problems with docker compose v2
+# implement mysql to services
+services:
+  trackly-backend:
+    build: .
+    container_name: trackly-backend
+    ports:
+      - "${PORT}:${PORT}"
+    volumes:
+      - .:/app
+    env_file:
+      - .env
+    depends_on:
+      - mysql
+    networks:
+      - mysql-network
+
+  mysql:
+    image: mysql:8.0
+    container_name: trackly-mysql
+    ports:
+      - "3307:3306"
+    env_file:
+      - .env
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: [ "CMD", "mysqladmin", "ping", "-h", "localhost" ]
+    networks:
+      - mysql-network
+
+networks:
+  mysql-network:
+    driver: bridge
+
+volumes:
+  mysql-data:
