@@ -1,5 +1,6 @@
 import { INestApplication } from '@nestjs/common';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
+import * as process from 'node:process';
 
 type App = INestApplication<any>;
 
@@ -16,6 +17,9 @@ class SwaggerConfig implements Config {
       .build();
     const documentFactory = () => SwaggerModule.createDocument(app, config);
     SwaggerModule.setup('doc', app, documentFactory);
+    console.log(
+      `Swagger documentation available at http://localhost:${process.env.PORT}/doc`,
+    );
   }
 }
 
