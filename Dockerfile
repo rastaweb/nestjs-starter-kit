@@ -1,24 +1,12 @@
-FROM node:alpine3.23 AS installer
-WORKDIR /app
-COPY package.json ./
-COPY pnpm-lock.yaml ./
-RUN npm install -g pnpm
-RUN pnpm install --frozen-lockfile
-
-FROM node:alpine3.23 AS runner
-WORKDIR /app
-COPY --from=installer /app/node_modules ./node_modules
-COPY . .
-RUN npm install -g pnpm
-RUN pnpm run build
-EXPOSE ${PORT}
-CMD ["pnpm", "start:dev"]
-
-#FROM node:alpine3.23 AS runner
-#WORKDIR /app
-#COPY --from=builder /app/dist ./dist
-#COPY --from=builder /app/node_modules ./node_modules
-#COPY --from=builder /app/package.json ./
+# This is a placeholder Dockerfile.
+# For development builds, use:     docker build -f docker/Dockerfile.dev .
+# For production builds, use:      docker build -f docker/Dockerfile.prod .
 #
-#EXPOSE ${PORT}
-#CMD ["pnpm start:dev"]
+# Or use docker-compose for easier management:
+# Development:    docker-compose -f docker-compose.dev.yml up
+# Production:     docker-compose -f docker-compose.prod.yml up
+
+FROM node:20-alpine
+WORKDIR /app
+RUN echo "Please use docker/Dockerfile.dev or docker/Dockerfile.prod"
+CMD ["echo", "This is a placeholder. Use Dockerfiles in the docker/ directory."]
